@@ -1,0 +1,429 @@
+Requests: HTTP for Humans (Python Requests Library)
+
+Requests is a popular Python library used to send HTTP requests easily.
+
+It is called “HTTP for Humans” because it makes working with HTTP very simple compared to old libraries.
+
+--> Why Requests is Used?
+
+Using requests, you can:
+
+download web pages (HTML)
+
+call APIs and get JSON
+
+send POST data (login forms)
+
+send headers and cookies
+
+handle sessions
+
+It is mostly used in:
+ Web scraping
+ API calling
+ Automation scripts
+
+✅ Basic Example (GET Request)
+import requests
+
+url = "https://example.com"
+response = requests.get(url)
+
+print(response.status_code)
+print(response.text)
+
+
+response.text → gives HTML content
+
+response.status_code → gives status like 200, 404, 403
+
+✅ GET with Headers (User-Agent)
+
+Used to avoid bot blocking.
+
+headers = {
+    *"User-Agent": "Mozilla/5.0"*
+
+}
+
+response = requests.get(url, headers=headers)
+print(response.text)
+
+✅ POST Request Example
+
+Used to send data to server.
+
+import requests
+
+url = "https://example.com/login"
+data = {"username": "teju", "password": "1234"}
+
+response = requests.post(url, data=data)
+print(response.text)
+
+✅ API Request (JSON Response)
+import requests
+
+url = "https://api.github.com/users"
+response = requests.get(url)
+
+data = response.json()
+print(data)
+
+
+response.json() converts JSON response into Python dictionary/list.
+
+✅ Requests with Query Parameters
+params = {"page": 2, "limit": 10}
+response = requests.get(url, params=params)
+
+
+It automatically builds URL like:
+?page=2&limit=10
+
+✅ Cookies in Requests
+cookies = {"sessionid": "abcd123"}
+response = requests.get(url, cookies=cookies)
+
+✅ Session Handling (Very Important)
+
+Sessions store cookies automatically.
+
+import requests
+
+session = requests.Session()
+
+session.get("https://example.com")  # cookies saved
+response = session.get("https://example.com/profile")
+
+print(response.text)
+
+
+Used for:
+
+login required scraping
+
+authenticated websites
+
+ Why Requests is Popular?
+
+✔ Simple syntax
+✔ Supports headers/cookies/auth
+✔ Works with APIs
+✔ Works with web scraping
+✔ Lightweight and fast
+
+--> Summary
+
+Requests is the main Python library used to communicate with websites and APIs using HTTP methods like GET and POST.
+
+
+✅ 1. HTTP Status Codes
+
+When you send a request to a server, the server replies with a status code to tell what happened.
+
+📌 Format:
+
+Status codes are 3-digit numbers.
+
+Example:
+
+200
+
+404
+
+403
+
+🔥 Status Code Series (based on first digit)
+1xx – Informational
+
+Server says: “Wait, I’m processing.”
+
+100 Continue
+
+(rare in normal usage)
+
+2xx – Success
+
+Server says: “Your request worked.”
+
+200 OK → request success
+
+201 Created → data created (POST success)
+
+204 No Content → success but no response body
+
+3xx – Redirection
+
+Server says: “Go to another URL.”
+
+301 Moved Permanently
+
+302 Found
+
+304 Not Modified (cached response)
+
+Example: http → https redirect
+
+4xx – Client Errors
+
+Server says: “Problem is from your side.”
+
+400 Bad Request → wrong request/parameters
+
+401 Unauthorized → login required
+
+403 Forbidden → you are blocked / not allowed
+
+404 Not Found → page does not exist
+
+429 Too Many Requests → rate limit exceeded
+
+5xx – Server Errors
+
+Server says: “Problem is from my side.”
+
+500 Internal Server Error
+
+502 Bad Gateway
+
+503 Service Unavailable
+
+504 Gateway Timeout
+
+⭐ Example in scraping
+
+If you scrape a site and get:
+
+200 → success
+
+403 → blocked
+
+404 → wrong link
+
+429 → you requested too fast
+
+✅ 2. HTTP Headers
+
+Headers are extra information sent with request and response.
+
+Think like this:
+
+📌 Request = Letter
+📌 Headers = Address + sender info + instructions
+
+🔥 Types of Headers
+Request Headers (client → server)
+
+Sent by browser/python to server.
+
+Response Headers (server → client)
+
+Sent by server back.
+
+⭐ Common Important Headers
+User-Agent
+
+Tells which browser is requesting.
+Example:
+
+User-Agent: Chrome/120
+
+
+Used in scraping to avoid 403.
+
+Content-Type
+
+Tells what type of data is being sent.
+
+Example:
+
+Content-Type: application/json
+
+Accept
+
+Tells server what response format you want.
+
+Example:
+
+Accept: application/json
+
+Authorization
+
+Used for login tokens.
+
+Example:
+
+Authorization: Bearer <token>
+
+Cookie
+
+Sends cookie values stored in browser.
+
+Example:
+
+Cookie: sessionid=abcd123
+
+⭐ Why headers matter in scraping?
+
+Because websites check headers to detect bots.
+
+If your headers look fake → 403 forbidden.
+
+✅ 3. Cookies
+
+Cookies are small data stored in the browser.
+
+They help the website remember the user.
+
+🔥 Why Cookies are used?
+1. Session / Login
+
+After login, server gives a cookie:
+
+sessionid=xyz123
+
+
+Then your browser sends it automatically in every request.
+
+So server knows:
+✅ This user is already logged in.
+
+2. Preferences
+
+language settings
+
+theme mode
+
+3. Tracking
+
+Ads + analytics tracking.
+
+⭐ Cookies in scraping
+
+If website requires login, you must send cookies.
+Otherwise server returns:
+
+401 unauthorized
+
+403 forbidden
+
+✅ 4. URL, Query Parameters, Path Parameters
+
+Let’s take one example URL:
+
+https://example.com/products/25?color=red&sort=asc
+
+
+This contains 3 parts:
+
+✅ URL (Base URL)
+https://example.com
+
+
+This is domain/server.
+
+✅ Path Parameter
+/products/25
+
+
+Here:
+
+products = resource
+
+25 = product ID
+
+📌 Path parameters identify a specific resource.
+
+Example:
+
+/users/10 → user id 10
+
+/movie/7 → movie id 7
+
+✅ Query Parameters
+?color=red&sort=asc
+
+
+These are used for:
+
+filtering
+
+sorting
+
+searching
+
+pagination
+
+Example:
+
+?page=2
+
+?limit=10
+
+?search=iphone
+
+⭐ Difference between Path and Query
+Path Parameter
+
+Used to identify a specific object:
+/products/25
+
+Query Parameter
+
+Used to filter list:
+/products?category=mobile
+
+✅ 5. Understand TCP/IP (Very Important Foundation)
+
+TCP/IP is the basic networking system of the internet.
+
+It explains how data travels from your computer to a server.
+
+🔥 TCP and IP meaning
+IP (Internet Protocol)
+
+Responsible for:
+✅ addressing
+✅ routing
+
+IP decides:
+📌 where the data should go.
+
+Example:
+Google server IP might be:
+142.250.190.14
+
+TCP (Transmission Control Protocol)
+
+Responsible for:
+✅ reliable delivery of data
+
+TCP ensures:
+
+data arrives correctly
+
+data arrives in order
+
+if packet lost → resend
+
+⭐ Real Example
+
+When you open:
+https://google.com
+
+What happens:
+
+Your browser finds Google IP (DNS)
+
+TCP connection is established
+
+Browser sends HTTP request
+
+Server sends HTTP response
+
+TCP ensures all data packets reach you properly
+
+So:
+
+📌 HTTP works on top of TCP/IP

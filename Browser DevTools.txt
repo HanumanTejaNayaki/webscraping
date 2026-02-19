@@ -1,0 +1,153 @@
+Browser DevTools : is a built-in tool in browsers (Chrome, Edge, Firefox) that helps you inspect and debug a website.
+
+It shows:
+
+HTML structure
+
+CSS styling
+
+JavaScript behavior
+
+Network requests (API calls)
+
+Cookies, storage, cache
+
+Console errors
+
+
+1. Elements Tab
+
+Used to view the HTML structure of the page.
+
+Why useful in scraping?
+
+You can find:
+
+tags (div, span, h1)
+
+class name
+
+id name
+
+Example:
+
+<span class="price">₹45000</span>
+
+2. Console Tab
+
+Used to run JavaScript and see errors.
+
+Why useful?
+
+Check if site blocks scripts
+
+Test JavaScript commands
+
+Debug errors
+
+Example:
+
+document.title
+
+3. Network Tab
+
+Shows every request made by browser.
+
+Includes:
+
+HTML requests
+
+API calls
+
+Images
+
+JS/CSS files
+
+How to use:
+
+Open Network tab
+
+Reload page (Ctrl + R)
+
+Click Fetch/XHR
+
+
+4. Application Tab
+
+Used to view stored browser data like:
+
+Cookies
+
+Login session cookies
+
+Local Storage / Session Storage
+
+Stores tokens, user settings
+
+Cache
+
+Stored site data
+
+This tab is very important for scraping authenticated websites.
+
+5. Sources Tab
+
+Used to view website JavaScript code.
+
+Useful when:
+
+API URL is hidden inside JS files
+
+6. Performance Tab
+
+Used to check website speed and load behavior.
+
+Not much needed for scraping.
+
+==> How DevTools Helps in Web Scraping
+	       Check if data is HTML or API
+Method:
+
+View Page Source → if data exists → HTML scraping
+
+Network → Fetch/XHR → if JSON exists → API scraping
+
+
+To find API using devtools: 
+we have to follow these steps:
+
+Step 1:
+ 
+Open DevTools → Network tab
+
+Step 2:
+
+Reload page
+
+Step 3:
+
+Click Fetch/XHR
+
+Step 4:
+
+Click each request and check:
+
+Headers
+
+Response
+
+If Response looks like:
+
+{
+  "products": [
+    {"name": "Laptop", "price": 45000}
+  ]
+}
+
+
+--> That is the API endpoint.
+
+Step 5:
+
+Copy request as Python / curl
+Right click request → Copy → Copy as cURL

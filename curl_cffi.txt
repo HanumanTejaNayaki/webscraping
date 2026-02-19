@@ -1,0 +1,147 @@
+curl-cffi is used in web scraping to make Python requests behave like a real browser by impersonating Chrome/Firefox and copying browser TLS fingerprint, which helps bypass anti-bot protections.
+
+✅ What is curl-cffi?
+
+curl-cffi is a Python HTTP client library that helps you send requests like a real browser.
+
+It is based on libcurl (same engine used by curl command) and supports browser impersonation.
+
+So it can pretend to be:
+
+Chrome
+
+Firefox
+
+Safari
+
+🔥 Why curl-cffi is Used?
+
+Because many websites block normal Python scraping tools like requests.
+
+When you use requests, the website can detect:
+
+❌ Python bot traffic
+❌ missing browser fingerprint
+❌ abnormal TLS handshake
+❌ blocked by Cloudflare / Akamai
+
+So you get:
+
+403 Forbidden
+
+CAPTCHA
+
+429 Too Many Requests
+
+✅ What curl-cffi Solves?
+
+curl-cffi can bypass many blocks because it copies real browser behavior like:
+
+✔ TLS Fingerprinting
+
+It mimics how Chrome/Firefox does HTTPS connection.
+
+✔ HTTP/2 Support
+
+Browsers mostly use HTTP/2.
+
+✔ Browser-like headers
+
+It behaves more naturally than requests.
+
+⭐ In Simple Words
+
+📌 requests = looks like bot
+📌 curl-cffi = looks like real Chrome browser
+
+✅ Installation
+pip install curl-cffi
+
+✅ Basic Example (GET Request)
+from curl_cffi import requests
+
+url = "https://example.com"
+
+response = requests.get(url, impersonate="chrome")
+
+print(response.status_code)
+print(response.text[:500])
+
+
+Here:
+
+impersonate="chrome" makes request behave like Chrome browser.
+
+✅ Supported Impersonations (Common)
+
+You can use:
+
+"chrome"
+
+"chrome110"
+
+"chrome120"
+
+"firefox"
+
+"safari"
+
+Example:
+
+requests.get(url, impersonate="firefox")
+
+✅ Example with Headers
+from curl_cffi import requests
+
+headers = {
+    "User-Agent": "Mozilla/5.0",
+    "Accept": "text/html"
+}
+
+r = requests.get("https://example.com", headers=headers, impersonate="chrome")
+print(r.status_code)
+
+✅ Why Not Just Change User-Agent in Requests?
+
+Because modern sites check more than User-Agent:
+
+Websites check:
+
+TLS handshake signature
+
+HTTP/2 fingerprint
+
+request order patterns
+
+browser behavior
+
+So only changing User-Agent is not enough.
+
+✅ When to Use curl-cffi?
+
+
+Use it when:
+
+you get 403 forbidden
+
+Cloudflare blocks your scraper
+
+Amazon blocks requests
+
+sites detect python bots
+
+you want browser-like API requests without Selenium
+
+⭐ curl-cffi vs Selenium
+Selenium
+
+✔ Works everywhere
+❌ slow
+❌ heavy (opens browser)
+
+curl-cffi
+
+✔ fast
+✔ no browser open
+✔ works for many protected sites
+❌ fails if site requires real JS rendering
